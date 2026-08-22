@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: icenter-management-server
+    env: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      # ─── Firebase: مخزن الجلسات السحابي 100% ───────────────────────────────
+      # الجلسة مرتبطة بالسحابة وليس بالجهاز - لا تُفقد عند Restart
+      - key: FIREBASE_DATABASE_URL
+        value: https://icenter-2026-default-rtdb.firebaseio.com
+      # ─── مسار الجلسات المؤقت (يُستعاد من Firebase عند كل Boot) ──────────
+      - key: WA_SESSIONS_DIR
+        value: /opt/render/project/src/wa_sessions
+    healthCheckPath: /health
+    autoDeploy: true
